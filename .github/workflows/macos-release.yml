@@ -31,5 +31,5 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp src-tauri/target/release/relycode-desktop relycode-desktop-macos-arm64
-          gh release upload "${{ inputs.tag }}" relycode-desktop-macos-arm64 --clobber
+          cp src-tauri/target/release/relycode-desktop relycode-desktop-macos-x64
+          gh release upload "${{ inputs.tag }}" relycode-desktop-macos-x64 --clobber

@@ -1,0 +1,11 @@
+# Cloudflare Pages redirect rules.
+#
+# Caution: Pages follows redirect rules even when a static asset matches the
+# request. Do NOT add a catch-all `/* /index.html 200` rewrite here — it would
+# replace styles.css and app.js with the HTML shell and break the app.
+
+# Canonical home URL.
+/index.html  /  301
+
+# Handy shortcut to the CLI install docs.
+/cli  https://github.com/RELYBAL-HUB/RelyCode#installation  302

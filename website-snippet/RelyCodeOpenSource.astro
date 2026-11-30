@@ -1,0 +1,219 @@
+---
+interface Props {
+  /** Tighter spacing for sidebars or stacked page sections. */
+  compact?: boolean;
+  /** Show the install commands and direct binary downloads. */
+  showInstall?: boolean;
+}
+
+const { compact = false, showInstall = true } = Astro.props;
+
+const sectionPadding = compact ? 'py-12 sm:py-14' : 'py-16 sm:py-20';
+const stackGap = compact ? 'mt-8' : 'mt-10';
+
+const features = [
+  {
+    title: 'Zero sign-in',
+    body: 'Open a terminal and start coding. No account, no onboarding, no cloud profile.',
+  },
+  {
+    title: 'Zero telemetry',
+    body: 'Local-only config. Nothing is reported back, and your settings stay on your machine.',
+  },
+  {
+    title: 'BYOK + free local Ollama',
+    body: 'Bring your own provider key, or run local Ollama models at no cost.',
+  },
+  {
+    title: 'Claude-Code-style TUI',
+    body: 'A focused terminal interface for conversational, agentic coding.',
+  },
+  {
+    title: '1-command install',
+    body: 'Install with a single command, or download a standalone binary. No package manager required.',
+  },
+  {
+    title: 'MIT licensed',
+    body: 'Open source under the MIT license. Read it, fork it, ship it.',
+  },
+];
+
+const downloads = [
+  { platform: 'Windows', asset: 'relycode-win-x64.exe' },
+  { platform: 'macOS · Apple Silicon', asset: 'relycode-macos-arm64' },
+  { platform: 'macOS · Intel', asset: 'relycode-macos-x64' },
+  { platform: 'Linux', asset: 'relycode-linux-x64' },
+];
+---
+
+<section
+  aria-label="RelyCode"
+  data-relycode-root
+  class={`relative border-t border-zinc-800/80 bg-zinc-950 ${sectionPadding}`}
+>
+  <div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
+    <!-- Header -->
+    <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+      <div class="max-w-2xl">
+        <p class="font-mono text-[11px] tracking-[0.18em] text-zinc-500">RELYBAL / OPEN SOURCE</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight text-zinc-100 sm:text-4xl">RelyCode</h2>
+        <p class="mt-2 text-sm leading-relaxed text-zinc-400 sm:text-base">
+          Open-source AI coding agent · Powered by RELYBAL
+        </p>
+      </div>
+      <span
+        class="inline-flex items-center gap-2 rounded-full border border-teal-400/25 bg-teal-400/[0.06] px-3 py-1.5 font-mono text-[11px] tracking-[0.12em] text-teal-200/90"
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-teal-400" aria-hidden="true"></span>
+        {'Published · Developer Tools · Free & Open Source'}
+      </span>
+    </div>
+
+    <!-- No sign-in callout -->
+    <div
+      class="mt-8 flex items-start gap-3 rounded-lg border border-zinc-800 bg-zinc-900/60 px-4 py-3.5 sm:items-center"
+    >
+      <svg
+        class="rc-icon mt-0.5 h-4 w-4 shrink-0 text-teal-300 sm:mt-0"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M10 2.5 4.5 5v4.2c0 3.2 2.2 6.2 5.5 7.3 3.3-1.1 5.5-4.1 5.5-7.3V5L10 2.5Z"></path>
+        <path d="m7.7 10 1.6 1.6 3-3.2"></path>
+      </svg>
+      <p class="text-sm leading-relaxed text-zinc-300">
+        No account required · Zero telemetry · Direct download or
+        <code class="rounded bg-zinc-800 px-1.5 py-0.5 font-mono text-[13px] text-teal-200">npx relycode</code>
+      </p>
+    </div>
+
+    {showInstall && (
+      <div class={`grid gap-5 lg:grid-cols-2 ${stackGap}`}>
+        <!-- Install commands -->
+        <div class="rounded-lg border border-zinc-800 bg-zinc-900/40">
+          <div class="flex items-center justify-between border-b border-zinc-800 px-4 py-2.5">
+            <span class="font-mono text-[11px] tracking-[0.14em] text-zinc-500">QUICK INSTALL</span>
+            <span class="font-mono text-[11px] text-zinc-600">shell</span>
+          </div>
+          <div class="divide-y divide-zinc-800/80">
+            <div class="flex items-center gap-3 px-4 py-3">
+              <code class="rc-code min-w-0 flex-1 overflow-x-auto whitespace-pre font-mono text-sm text-zinc-200">npx relycode</code>
+              <button
+                type="button"
+                class="rc-copy shrink-0 rounded border border-zinc-700 px-2 py-1 font-mono text-[11px] text-zinc-400 transition-colors hover:border-teal-400/40 hover:text-teal-200"
+                data-rc-copy="npx relycode"
+                aria-label="Copy npx relycode command"
+              >
+                <span data-rc-copy-label>Copy</span>
+              </button>
+            </div>
+            <div class="flex items-center gap-3 px-4 py-3">
+              <code class="rc-code min-w-0 flex-1 overflow-x-auto whitespace-pre font-mono text-sm text-zinc-200">npm i -g relycode</code>
+              <button
+                type="button"
+                class="rc-copy shrink-0 rounded border border-zinc-700 px-2 py-1 font-mono text-[11px] text-zinc-400 transition-colors hover:border-teal-400/40 hover:text-teal-200"
+                data-rc-copy="npm i -g relycode"
+                aria-label="Copy npm i -g relycode command"
+              >
+                <span data-rc-copy-label>Copy</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Direct binaries -->
+        <div class="rounded-lg border border-zinc-800 bg-zinc-900/40">
+          <div class="flex items-center justify-between border-b border-zinc-800 px-4 py-2.5">
+            <span class="font-mono text-[11px] tracking-[0.14em] text-zinc-500">DIRECT DOWNLOAD</span>
+            <a
+              class="font-mono text-[11px] text-zinc-500 underline decoration-zinc-700 underline-offset-4 hover:text-teal-200"
+              href="https://github.com/RELYBAL-HUB/RelyCode/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              all releases
+            </a>
+          </div>
+          <ul class="divide-y divide-zinc-800/80">
+            {downloads.map((item) => (
+              <li class="flex items-center justify-between gap-4 px-4 py-2.5">
+                <span class="text-sm text-zinc-400">{item.platform}</span>
+                <a
+                  class="break-all font-mono text-[13px] text-zinc-200 underline decoration-zinc-700 underline-offset-4 hover:text-teal-200"
+                  href={`https://github.com/RELYBAL-HUB/RelyCode/releases/latest/download/${item.asset}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {item.asset}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    )}
+
+    <!-- Feature grid -->
+    <div class={`grid gap-px overflow-hidden rounded-lg border border-zinc-800 bg-zinc-800 sm:grid-cols-2 lg:grid-cols-3 ${stackGap}`}>
+      {features.map((feature, index) => (
+        <div class="bg-zinc-950 p-5 sm:p-6">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[11px] text-teal-300/70" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <h3 class="text-sm font-medium text-zinc-100">{feature.title}</h3>
+          </div>
+          <p class="mt-2 text-sm leading-relaxed text-zinc-400">{feature.body}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Links -->
+    <nav aria-label="RelyCode resources" class={`flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-zinc-800 pt-5 ${stackGap}`}>
+      <a class="text-sm text-zinc-300 underline decoration-zinc-700 underline-offset-4 hover:text-teal-200" href="https://github.com/RELYBAL-HUB/RelyCode" target="_blank" rel="noopener noreferrer">GitHub repo</a>
+      <a class="text-sm text-zinc-300 underline decoration-zinc-700 underline-offset-4 hover:text-teal-200" href="https://code.relybal.com" target="_blank" rel="noopener noreferrer">Web interface</a>
+      <a class="text-sm text-zinc-300 underline decoration-zinc-700 underline-offset-4 hover:text-teal-200" href="https://github.com/RELYBAL-HUB/RelyCode#readme" target="_blank" rel="noopener noreferrer">Docs / README</a>
+      <a class="text-sm text-zinc-300 underline decoration-zinc-700 underline-offset-4 hover:text-teal-200" href="https://github.com/RELYBAL-HUB/RelyCode/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+    </nav>
+  </div>
+</section>
+
+<script>
+  // Progressive enhancement only: commands remain selectable if JS or the
+  // clipboard API is unavailable. No network requests are made.
+  document.querySelectorAll('[data-relycode-root]').forEach((root) => {
+    root.querySelectorAll('[data-rc-copy]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const command = button.getAttribute('data-rc-copy');
+        if (!command) return;
+        const label = button.querySelector('[data-rc-copy-label]');
+        try {
+          await navigator.clipboard.writeText(command);
+          if (label) label.textContent = 'Copied';
+          window.setTimeout(() => {
+            if (label) label.textContent = 'Copy';
+          }, 1500);
+        } catch {
+          // Clipboard blocked (e.g. insecure context) — leave the label as-is.
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .rc-copy:focus-visible {
+    outline: 2px solid #5eead4;
+    outline-offset: 2px;
+  }
+
+  .rc-code {
+    scrollbar-width: thin;
+    scrollbar-color: #3f3f46 transparent;
+  }
+</style>

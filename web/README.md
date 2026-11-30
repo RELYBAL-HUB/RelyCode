@@ -7,14 +7,17 @@ the open-source, model-agnostic AI coding agent powered by [RELYBAL](https://rel
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | App shell: sidebar, onboarding, chat, composer, status bar |
-| `styles.css` | Dark terminal-inspired theme, responsive layout, inline SVG icons |
-| `app.js` | Streaming fetch/SSE client, localStorage persistence, markdown renderer |
+| `index.html` | App shell: quiet sidebar, chat list, greeting, composer, line icons, dialogs |
+| `styles.css` | Graphite theme with one warm accent, responsive layout, no gradients or glows |
+| `app.js` | Streaming fetch/SSE client, local chats, model menu, settings and install dialogs |
 | `_headers` | Cloudflare Pages security/CSP and cache headers |
 | `_redirects` | Small Cloudflare Pages redirect rules (no catch-all that would shadow assets) |
 
 No build step, no npm packages, no external fonts, images, analytics or CDNs.
 Deploy the **contents of this folder** as the output directory.
+
+Interface design pass informed by [unslop](https://github.com/heydamir/unslop) by
+@heydamir, CC BY 4.0.
 
 ## Privacy
 
@@ -34,6 +37,16 @@ python3 -m http.server 8080
 ```
 
 For local Ollama, start it with `OLLAMA_ORIGINS=*` while developing.
+
+## Using the interface
+
+- The first screen is a greeting and one input box, like a normal chat app.
+- Click the model name in the input box to switch provider or model. Keys are
+  managed in Settings from the user menu at the bottom of the sidebar.
+- "Install on any computer" shows exact one-line download commands for Windows,
+  macOS and Linux that work for every user, not just localhost.
+- New chat, search, chat history, file attachment, code copy buttons and transcript
+  export all work in the browser. There is no sign-in step.
 
 ## Deployment
 

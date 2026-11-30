@@ -58,20 +58,36 @@ local and private.
 
 ## Install
 
-### Option A — npm (Node.js 18+)
+### Option A — one command, any computer (recommended)
 
-```bash
-npx relycode
+These commands download the binary from the public GitHub Release and put it
+on your PATH. Nothing is built locally and Node.js is not required.
+
+Windows (PowerShell):
+
+```powershell
+iwr "https://github.com/RELYBAL-HUB/RelyCode/releases/download/v1.0.0/relycode-win-x64.exe" -OutFile "$env:USERPROFILE\relycode.exe"; & "$env:USERPROFILE\relycode.exe"
 ```
 
-or install globally:
+macOS, Apple chip:
 
 ```bash
-npm i -g relycode
-relycode
+sudo curl -L https://github.com/RELYBAL-HUB/RelyCode/releases/download/v1.0.0/relycode-macos-arm64 -o /usr/local/bin/relycode && sudo chmod +x /usr/local/bin/relycode && relycode
 ```
 
-### Option B — standalone binary (no Node.js required)
+macOS, Intel chip:
+
+```bash
+sudo curl -L https://github.com/RELYBAL-HUB/RelyCode/releases/download/v1.0.0/relycode-macos-x64 -o /usr/local/bin/relycode && sudo chmod +x /usr/local/bin/relycode && relycode
+```
+
+Linux:
+
+```bash
+sudo curl -L https://github.com/RELYBAL-HUB/RelyCode/releases/download/v1.0.0/relycode-linux-x64 -o /usr/local/bin/relycode && sudo chmod +x /usr/local/bin/relycode && relycode
+```
+
+### Option B — standalone binary (manual download)
 
 Download the file for your OS from the
 [latest release](https://github.com/RELYBAL-HUB/RelyCode/releases/latest):
@@ -409,6 +425,12 @@ git push origin v1.0.0
 Add `NPM_TOKEN` in **Settings → Secrets and variables → Actions** for npm
 publishing. Binaries and GitHub Releases work without it.
 
+Current state: the `v1.0.0` GitHub Release with four binaries is live. The npm
+publish step was skipped because the configured token cannot write to the
+`relycode` package on the registry. To enable `npx relycode`, provide a valid
+npm token with publish rights for that package name (or a scoped package you
+own). Until then, use the one-command download in the Install section.
+
 ### Adding RelyCode to relybal.com
 
 [`website-snippet/RelyCodeOpenSource.astro`](website-snippet/RelyCodeOpenSource.astro)
@@ -457,7 +479,7 @@ client-side and stores everything locally.
 **`relycode` is not recognised after `npm i -g`.**
 Your npm global bin directory is not on PATH. Run `npm bin -g` (or
 `npm prefix -g`) and add the reported `bin` folder to PATH, then reopen the
-terminal. Alternatively use `npx relycode` or a standalone binary.
+terminal. Alternatively use the one-command download above or a standalone binary.
 
 **Setup says Ollama is not reachable.**
 Start it with `ollama serve` and pull a model: `ollama pull qwen2.5-coder:7b`.
@@ -485,7 +507,7 @@ There is no analytics code, no telemetry endpoint and no background process.
 
 **Windows antivirus flags the `.exe`.**
 Unsigned binaries sometimes trigger heuristics. Verify the checksum against
-the GitHub Release, or use `npx relycode` instead.
+the GitHub Release, or download the Windows binary from the Release page.
 
 **Browser UI cannot reach OpenAI/Gemini directly.**
 That is a provider CORS restriction, not a RelyCode bug. Use OpenRouter,

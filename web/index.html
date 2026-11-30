@@ -158,7 +158,10 @@
 
 <dialog class="modal" id="installDialog" aria-labelledby="installTitle">
   <div class="modal-head"><h2 id="installTitle">Install on any computer</h2><button type="button" class="icon-btn" data-close="installDialog" aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button></div>
-  <p class="modal-lead">One command, no Node.js needed. Copy the line for your system and press Enter.</p>
+  <p class="modal-lead">Paste one line. It picks the right binary for your system, installs it, and puts it on PATH. Open a new terminal in any folder and run <code>relycode</code>.</p>
+  <div class="install-block"><h3>Windows, paste in PowerShell</h3><pre><code id="cmdOneWindows"></code></pre></div>
+  <div class="install-block"><h3>macOS or Linux, paste in a terminal</h3><pre><code id="cmdOneUnix"></code></pre></div>
+  <div class="install-block"><h3>Or download the file directly</h3></div>
   <div class="install-block"><h3>Windows</h3><pre><code id="cmdWindows"></code></pre></div>
   <div class="install-block"><h3>macOS, Apple chip</h3><pre><code id="cmdMacArm"></code></pre></div>
   <div class="install-block"><h3>macOS, Intel chip</h3><pre><code id="cmdMacIntel"></code></pre></div>

@@ -58,34 +58,27 @@ local and private.
 
 ## Install
 
-### Option A — one command, any computer (recommended)
+### Option A — one-line install (recommended)
 
-These commands download the binary from the public GitHub Release and put it
-on your PATH. Nothing is built locally and Node.js is not required.
+Paste one line. It downloads the right binary from the public GitHub Release,
+installs it for your user account, and adds it to PATH. No Node.js, no build
+tools, no account. Then open a new terminal, go to any folder, and run `relycode`.
 
 Windows (PowerShell):
 
 ```powershell
-iwr "https://github.com/RELYBAL-HUB/RelyCode/releases/download/v1.0.0/relycode-win-x64.exe" -OutFile "$env:USERPROFILE\relycode.exe"; & "$env:USERPROFILE\relycode.exe"
+irm https://raw.githubusercontent.com/RELYBAL-HUB/RelyCode/main/install.ps1 | iex
 ```
 
-macOS, Apple chip:
+macOS or Linux:
 
 ```bash
-sudo curl -L https://github.com/RELYBAL-HUB/RelyCode/releases/download/v1.0.0/relycode-macos-arm64 -o /usr/local/bin/relycode && sudo chmod +x /usr/local/bin/relycode && relycode
+curl -fsSL https://raw.githubusercontent.com/RELYBAL-HUB/RelyCode/main/install.sh | sh
 ```
 
-macOS, Intel chip:
-
-```bash
-sudo curl -L https://github.com/RELYBAL-HUB/RelyCode/releases/download/v1.0.0/relycode-macos-x64 -o /usr/local/bin/relycode && sudo chmod +x /usr/local/bin/relycode && relycode
-```
-
-Linux:
-
-```bash
-sudo curl -L https://github.com/RELYBAL-HUB/RelyCode/releases/download/v1.0.0/relycode-linux-x64 -o /usr/local/bin/relycode && sudo chmod +x /usr/local/bin/relycode && relycode
-```
+The installer detects your system and picks Windows x64, macOS Apple Silicon,
+macOS Intel or Linux x64 automatically. It installs to `%LOCALAPPDATA%\RelyCode`
+on Windows and `~/.local/bin` on macOS/Linux.
 
 ### Option B — standalone binary (manual download)
 

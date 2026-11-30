@@ -93,6 +93,27 @@ const downloads = [
     </div>
 
     {showInstall && (
+      <div class={stackGap}>
+        <div class="rounded-lg border border-zinc-800 bg-zinc-900/40">
+          <div class="flex items-center justify-between border-b border-zinc-800 px-4 py-2.5">
+            <span class="font-mono text-[11px] tracking-[0.14em] text-zinc-500">ONE LINE INSTALL</span>
+            <span class="font-mono text-[11px] text-zinc-600">any folder</span>
+          </div>
+          <div class="divide-y divide-zinc-800/80">
+            <div class="flex items-center gap-3 px-4 py-3">
+              <code class="rc-code min-w-0 flex-1 overflow-x-auto whitespace-pre font-mono text-sm text-zinc-200">irm https://raw.githubusercontent.com/RELYBAL-HUB/RelyCode/main/install.ps1 | iex</code>
+              <button type="button" class="rc-copy shrink-0 rounded border border-zinc-700 px-2 py-1 font-mono text-[11px] text-zinc-400 transition-colors hover:border-teal-400/40 hover:text-teal-200" data-rc-copy="irm https://raw.githubusercontent.com/RELYBAL-HUB/RelyCode/main/install.ps1 | iex" aria-label="Copy Windows install command"><span data-rc-copy-label>Copy</span></button>
+            </div>
+            <div class="flex items-center gap-3 px-4 py-3">
+              <code class="rc-code min-w-0 flex-1 overflow-x-auto whitespace-pre font-mono text-sm text-zinc-200">curl -fsSL https://raw.githubusercontent.com/RELYBAL-HUB/RelyCode/main/install.sh | sh</code>
+              <button type="button" class="rc-copy shrink-0 rounded border border-zinc-700 px-2 py-1 font-mono text-[11px] text-zinc-400 transition-colors hover:border-teal-400/40 hover:text-teal-200" data-rc-copy="curl -fsSL https://raw.githubusercontent.com/RELYBAL-HUB/RelyCode/main/install.sh | sh" aria-label="Copy macOS and Linux install command"><span data-rc-copy-label>Copy</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    )}
+
+    {showInstall && (
       <div class={`grid gap-5 lg:grid-cols-2 ${stackGap}`}>
         <!-- Install commands -->
         <div class="rounded-lg border border-zinc-800 bg-zinc-900/40">

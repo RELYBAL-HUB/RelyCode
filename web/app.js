@@ -797,10 +797,13 @@
   }
   function openSettings() { syncSettingsForm(); openDialog('settingsDialog'); }
   function openInstall() {
+    var raw = 'https://raw.githubusercontent.com/RELYBAL-HUB/RelyCode/main/';
+    $('cmdOneWindows').textContent = 'irm ' + raw + 'install.ps1 | iex';
+    $('cmdOneUnix').textContent = 'curl -fsSL ' + raw + 'install.sh | sh';
     $('cmdWindows').textContent = 'iwr "' + RELEASE + 'relycode-win-x64.exe" -OutFile "$env:USERPROFILE\\relycode.exe"; & "$env:USERPROFILE\\relycode.exe"';
-    $('cmdMacArm').textContent = 'sudo curl -L ' + RELEASE + 'relycode-macos-arm64 -o /usr/local/bin/relycode && sudo chmod +x /usr/local/bin/relycode && relycode';
-    $('cmdMacIntel').textContent = 'sudo curl -L ' + RELEASE + 'relycode-macos-x64 -o /usr/local/bin/relycode && sudo chmod +x /usr/local/bin/relycode && relycode';
-    $('cmdLinux').textContent = 'sudo curl -L ' + RELEASE + 'relycode-linux-x64 -o /usr/local/bin/relycode && sudo chmod +x /usr/local/bin/relycode && relycode';
+    $('cmdMacArm').textContent = 'curl -L ' + RELEASE + 'relycode-macos-arm64 -o /usr/local/bin/relycode && chmod +x /usr/local/bin/relycode && relycode';
+    $('cmdMacIntel').textContent = 'curl -L ' + RELEASE + 'relycode-macos-x64 -o /usr/local/bin/relycode && chmod +x /usr/local/bin/relycode && relycode';
+    $('cmdLinux').textContent = 'curl -L ' + RELEASE + 'relycode-linux-x64 -o /usr/local/bin/relycode && chmod +x /usr/local/bin/relycode && relycode';
     openDialog('installDialog');
   }
 

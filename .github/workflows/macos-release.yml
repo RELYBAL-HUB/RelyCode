@@ -14,7 +14,7 @@ permissions:
 jobs:
   macos:
     name: Build and upload macOS app
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4

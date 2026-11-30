@@ -35,6 +35,9 @@ jobs:
     name: Build desktop app (${{ matrix.asset }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
+    # Hosted macOS runners can be capacity-blocked for a long time. The main
+    # release must still ship; a separate manual workflow adds the Mac asset.
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     strategy:
       fail-fast: false
       matrix:

@@ -5,7 +5,7 @@
 
 set -eu
 
-VERSION="${RELYCODE_VERSION:-v1.0.4}"
+VERSION="${RELYCODE_VERSION:-v1.0.5}"
 REPO="RELYBAL-HUB/RelyCode"
 BASE="https://github.com/$REPO/releases/download/$VERSION"
 INSTALL_DIR="${RELYCODE_INSTALL_DIR:-$HOME/.local/bin}"

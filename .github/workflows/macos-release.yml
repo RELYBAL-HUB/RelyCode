@@ -1,0 +1,35 @@
+name: macOS Desktop Asset
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to attach the macOS binary to'
+        required: true
+        default: 'v1.0.5'
+
+permissions:
+  contents: write
+
+jobs:
+  macos:
+    name: Build and upload macOS app
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - run: npm ci
+      - run: npm run build
+      - name: Build Rust desktop shell
+        run: cargo build --release --manifest-path src-tauri/Cargo.toml
+      - name: Upload macOS asset to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp src-tauri/target/release/relycode-desktop relycode-desktop-macos-arm64
+          gh release upload "${{ inputs.tag }}" relycode-desktop-macos-arm64 --clobber

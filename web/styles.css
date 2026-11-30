@@ -137,6 +137,11 @@ button:disabled { cursor: default; opacity: 0.5; }
 .panel-empty { padding: 8px 12px; color: var(--muted); font-size: 13px; }
 .muted { color: var(--muted); }
 .panel a { color: var(--accent); }
+.panel .skill-row {
+  width: 100%; padding: 6px 0; border: 0; background: transparent;
+  color: var(--secondary); text-align: left; font-size: 13px;
+}
+.panel .skill-row:hover { color: var(--text); }
 
 .panel { margin-top: 16px; padding: 12px; border-top: 1px solid var(--line); }
 .panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }

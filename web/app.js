@@ -11,7 +11,7 @@
     legacyChat: 'relycode.chat.v1'
   };
 
-  var RELEASE = 'https://github.com/RELYBAL-HUB/RelyCode/releases/download/v1.0.5/';
+  var RELEASE = 'https://github.com/RELYBAL-HUB/RelyCode/releases/download/v1.0.6/';
 
   var PROVIDERS = {
     anthropic: {
@@ -88,6 +88,21 @@
 
   var PROVIDER_ORDER = ['anthropic', 'openai', 'gemini', 'openrouter', 'deepseek', 'groq', 'ollama'];
   var MODES = ['Ask', 'Edits', 'Plan', 'Auto'];
+
+  // Original RelyCode skill prompts. The desktop CLI also has local file
+  // analyzers for the skills that can read a project directory.
+  var SKILL_PROMPTS = {
+    ponytail: 'Review this project for code I do not need: unused exports, dead files, and redundant abstractions. Give a short removal list with reasons.',
+    hallmark: 'Audit this UI for AI-looking design patterns: gradients, glows, emoji labels, uppercase tracked labels, uniform grids, and filler copy. Propose quiet, specific replacements.',
+    last30days: 'Research this topic using recent public sources. If you cannot access the web, say so plainly and ask for links. Structure: what changed, why it matters, what to do next, sources.',
+    humanizer: 'Rewrite the following text so it sounds like a real person wrote it. Keep the meaning exactly, remove buzzwords, vary sentence length, and return only the rewritten text.\n\n',
+    impeccable: 'Review this frontend for AI-looking patterns and give a short list of specific fixes with before/after snippets. Do not rewrite the whole file.\n\n',
+    rea: 'Explain how this feature is built in the project: entry point, data flow, key files, and where to change it. Start by reading the relevant files.\n\n',
+    graphify: 'Map this project as a dependency graph. Show modules, their relationships, and the best entry point for a query. Use Mermaid when useful.',
+    taste: 'Extract the design signals from this URL and describe them as reusable tokens: colors, type, spacing, and tone. Do not copy content.\n\n',
+    scrapling: 'Fetch and summarize the text content of this URL. Include only what the page actually says.\n\n',
+    diagram: 'Create a clean Mermaid diagram for this system. Use short labels and the project\'s existing colors and type conventions when stated.\n\n'
+  };
 
   var SYSTEM_PROMPT = [
     'You are RelyCode, an open-source, model-agnostic coding agent powered by RELYBAL.',
@@ -363,6 +378,15 @@
 
   function showTools() {
     showPanel('Tools', '<p>The terminal app includes Read, Search, List, Update, Write, Bash and Undo. This browser page answers questions and writes code blocks; it does not edit your files.</p><p><a href="https://github.com/RELYBAL-HUB/RelyCode#slash-commands" target="_blank" rel="noopener noreferrer">See all commands</a></p>');
+  }
+
+  function showSkills() {
+    var names = Object.keys(SKILL_PROMPTS);
+    var rows = names.map(function (name, index) {
+      return '<li><button type="button" class="skill-row" data-skill="' + name + '">' +
+        String(index + 1).padStart(2, '0') + ' ' + name + '</button></li>';
+    }).join('');
+    showPanel('Skills', '<p>Ten built-in skills. Click one to load its prompt into the composer. In the desktop app, local skills can also scan your project files.</p><ul class="mini-list">' + rows + '</ul>');
   }
 
   /* ── Message rendering ─────────────────────────────────────────── */
@@ -953,6 +977,14 @@
     }
     var quick = t.closest && t.closest('[data-prompt]');
     if (quick) { $('prompt').value = quick.dataset.prompt; resizePrompt(); $('prompt').focus(); return; }
+    var skill = t.closest && t.closest('[data-skill]');
+    if (skill) {
+      $('prompt').value = SKILL_PROMPTS[skill.dataset.skill] || '';
+      resizePrompt();
+      $('prompt').focus();
+      toast(skill.dataset.skill + ' prompt loaded.');
+      return;
+    }
     var chatBtn = t.closest && t.closest('[data-chat-id]');
     if (chatBtn) { selectChat(chatBtn.dataset.chatId); return; }
     if (!t.closest || (!t.closest('#modelMenu') && !t.closest('#modelBtn'))) $('modelMenu').hidden = true;
@@ -1031,6 +1063,7 @@
     $('projectsBtn').addEventListener('click', showProjects);
     $('artifactsBtn').addEventListener('click', showArtifacts);
     $('pluginsBtn').addEventListener('click', showTools);
+    $('skillsBtn').addEventListener('click', showSkills);
     $('panelClose').addEventListener('click', function () { $('sidePanel').hidden = true; });
     $('scrim').addEventListener('click', function () { setSidebar(false); });
     window.addEventListener('resize', function () { if (window.innerWidth > 900) setSidebar(false); });

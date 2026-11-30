@@ -10,6 +10,17 @@ import { buildSystemPrompt } from '../ai/systemPrompt.js';
 import { defaultConfig, isFolderTrusted, loadConfig, saveConfig, trustFolder, type PermissionMode, type RelyCodeConfig } from '../config/store.js';
 import { listRepoFiles } from '../tools/glob.js';
 import { buildToolSet, executeToolCall } from '../tools/registry.js';
+import {
+  graphifyReport,
+  hallmarkReport,
+  humanize,
+  ponytailReport,
+  reaReport,
+  scraplingReport,
+  skillPrompt,
+  SKILLS,
+  tasteReport,
+} from '../tools/skills.js';
 import type { ApprovalDecision, ApprovalRequest } from '../tools/types.js';
 import { ApprovalPrompt } from './ApprovalPrompt.js';
 import { ContextPanel } from './ContextPanel.js';
@@ -46,6 +57,7 @@ const COMMANDS: Array<{ name: string; detail: string }> = [
   { name: '/undo', detail: 'Restore last local snapshot' },
   { name: '/doctor', detail: 'Run self-diagnostics' },
   { name: '/help', detail: 'Show all commands' },
+  ...SKILLS.map((skill) => ({ name: skill.command, detail: `${skill.name} — ${skill.description}` })),
   { name: '/exit', detail: 'Quit RelyCode' },
 ];
 
@@ -279,6 +291,51 @@ export function App(props: AppProps) {
         case 'doctor': {
           const checks = await runDoctor(configRef.current, cwd);
           addInfo(formatDoctorReport(checks));
+          return true;
+        }
+        case 'ponytail':
+          addInfo(await ponytailReport(cwd));
+          return true;
+        case 'hallmark':
+          addInfo(await hallmarkReport(cwd));
+          return true;
+        case 'rea':
+          addInfo(await reaReport(cwd, rest.join(' ')));
+          return true;
+        case 'graphify':
+          addInfo(await graphifyReport(cwd));
+          return true;
+        case 'taste':
+          try {
+            addInfo(await tasteReport(rest[0] ?? ''));
+          } catch (error) {
+            addInfo(`Taste failed: ${(error as Error).message}`, 'error');
+          }
+          return true;
+        case 'scrapling':
+          try {
+            addInfo(await scraplingReport(rest[0] ?? '', rest[1]));
+          } catch (error) {
+            addInfo(`Scrapling failed: ${(error as Error).message}`, 'error');
+          }
+          return true;
+        case 'humanizer': {
+          const text = rest.join(' ');
+          if (text && text.startsWith('--local')) {
+            addInfo(humanize(text.replace(/^--local\s*/, '')));
+          } else {
+            const prompt = skillPrompt('/humanizer', text);
+            updateInput(prompt);
+            addInfo('Humanizer prompt loaded. Edit it if needed, then press Enter.');
+          }
+          return true;
+        }
+        case 'last30days':
+        case 'impeccable':
+        case 'diagram': {
+          const prompt = skillPrompt(name ? `/${name}` : '', rest.join(' '));
+          updateInput(prompt);
+          addInfo(`${name} prompt loaded. Edit it if needed, then press Enter.`);
           return true;
         }
         case 'init': {

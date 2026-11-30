@@ -226,6 +226,29 @@ prompt and overrides default behaviour.
 
 ---
 
+## Built-in skills
+
+RelyCode includes ten original skills inspired by popular community Claude Code
+skills. They are available as slash commands in the CLI and as buttons in the
+web/desktop sidebar under **Skills**. No third-party source code is copied.
+
+| Command | What it does |
+| --- | --- |
+| `/ponytail` | Scans the project for unused exports and unreferenced files |
+| `/hallmark` | Finds AI-looking UI patterns such as gradients, glows, emoji labels and filler copy |
+| `/last30days` | Loads a recent-research prompt that asks for sources and refuses to invent facts |
+| `/humanizer` | Rewrites text in plain human language; add `--local` for an offline rewrite pass |
+| `/impeccable` | Loads a focused frontend review prompt for fixing AI-looking interfaces |
+| `/rea` | Explains how a feature is built by locating entry points and relevant code |
+| `/graphify` | Builds a Mermaid dependency graph from local imports |
+| `/taste` `URL` | Extracts colors, fonts and headings from a public page as design cues |
+| `/scrapling` `URL [tag]` | Fetches a page and extracts its text content |
+| `/diagram` | Loads a prompt that produces a clean branded Mermaid diagram |
+
+Network skills call the URL directly and never send data through RELYBAL.
+This browser-based desktop build may hit provider CORS limits; OpenRouter,
+Anthropic and local Ollama are the most reliable paths.
+
 ## Configuration & providers
 
 Config is a single local JSON file:
@@ -453,7 +476,7 @@ git push origin v1.0.0
 Add `NPM_TOKEN` in **Settings → Secrets and variables → Actions** for npm
 publishing. Binaries and GitHub Releases work without it.
 
-Current state: the `v1.0.5` GitHub Release with CLI and desktop binaries is live. The npm
+Current state: the `v1.0.6` GitHub Release with CLI and desktop binaries is live. The npm
 publish step was skipped because the configured token cannot write to the
 `relycode` package on the registry. To enable `npx relycode`, provide a valid
 npm token with publish rights for that package name (or a scoped package you

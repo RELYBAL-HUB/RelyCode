@@ -66,10 +66,8 @@ Download the native app for your system from the
 | System | File |
 | --- | --- |
 | Windows 11 | `relycode-desktop-win-x64.exe` |
-| macOS Apple Silicon | `relycode-desktop-macos-arm64` |
+| macOS Intel (works on Apple Silicon via Rosetta) | `relycode-desktop-macos-x64` |
 | Linux x64 | `relycode-desktop-linux-x64` |
-
-An Intel macOS build can be added once a dedicated Intel runner is available.
 
 On macOS/Linux, make it executable and open it:
 

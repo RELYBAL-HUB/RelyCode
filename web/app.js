@@ -11,7 +11,7 @@
     legacyChat: 'relycode.chat.v1'
   };
 
-  var RELEASE = 'https://github.com/RELYBAL-HUB/RelyCode/releases/download/v1.0.2/';
+  var RELEASE = 'https://github.com/RELYBAL-HUB/RelyCode/releases/download/v1.0.3/';
 
   var PROVIDERS = {
     anthropic: {
@@ -1034,6 +1034,18 @@
     $('panelClose').addEventListener('click', function () { $('sidePanel').hidden = true; });
     $('scrim').addEventListener('click', function () { setSidebar(false); });
     window.addEventListener('resize', function () { if (window.innerWidth > 900) setSidebar(false); });
+
+    // When running inside the Tauri desktop shell, read native information
+    // from the Rust backend. No network call and no telemetry involved.
+    var invoke = window.__TAURI_INTERNALS__ && window.__TAURI_INTERNALS__.invoke;
+    if (typeof invoke === 'function') {
+      invoke('native_info').then(function (info) {
+        var node = document.querySelector('.status-right');
+        if (node && info && info.version) {
+          node.textContent = 'Native ' + info.version + ' · No telemetry';
+        }
+      }).catch(function () { /* the web app works without the native bridge */ });
+    }
 
     syncSettingsForm();
     renderChat();

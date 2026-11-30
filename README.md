@@ -58,7 +58,36 @@ local and private.
 
 ## Install
 
-### Option A — one-line install (recommended)
+### Option A — desktop application (no terminal needed)
+
+Download the native app for your system from the
+[latest release](https://github.com/RELYBAL-HUB/RelyCode/releases/latest):
+
+| System | File |
+| --- | --- |
+| Windows 11 | `relycode-desktop-win-x64.exe` |
+| macOS Apple Silicon | `relycode-desktop-macos-arm64` |
+| macOS Intel | `relycode-desktop-macos-x64` |
+| Linux x64 | `relycode-desktop-linux-x64` |
+
+On macOS/Linux, make it executable and open it:
+
+```bash
+chmod +x ./relycode-desktop-linux-x64
+./relycode-desktop-linux-x64
+```
+
+On Windows, double-click `relycode-desktop-win-x64.exe`.
+
+The desktop app is a native window built with Rust and Tauri. It uses the same
+interface as `code.relybal.com`, keeps settings in your browser storage inside
+the app, and sends requests only to the provider you choose. Windows may show a
+SmartScreen warning and macOS may show a Gatekeeper warning because the build is
+unsigned. You can still open it from the warning dialog.
+
+The terminal CLI in the next section remains available as a fallback.
+
+### Option B — one-line terminal install
 
 Paste one line. It downloads the right binary from the public GitHub Release,
 installs it for your user account, and adds it to PATH. No Node.js, no build
@@ -85,7 +114,7 @@ The installer detects your system and picks Windows x64, macOS Apple Silicon,
 macOS Intel or Linux x64 automatically. It installs to `%LOCALAPPDATA%\RelyCode`
 on Windows and `~/.local/bin` on macOS/Linux.
 
-### Option B — standalone binary (manual download)
+### Option C — standalone terminal binary (manual download)
 
 Download the file for your OS from the
 [latest release](https://github.com/RELYBAL-HUB/RelyCode/releases/latest):
@@ -423,7 +452,7 @@ git push origin v1.0.0
 Add `NPM_TOKEN` in **Settings → Secrets and variables → Actions** for npm
 publishing. Binaries and GitHub Releases work without it.
 
-Current state: the `v1.0.2` GitHub Release with four binaries is live. The npm
+Current state: the `v1.0.3` GitHub Release with CLI and desktop binaries is live. The npm
 publish step was skipped because the configured token cannot write to the
 `relycode` package on the registry. To enable `npx relycode`, provide a valid
 npm token with publish rights for that package name (or a scoped package you

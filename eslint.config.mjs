@@ -3,7 +3,7 @@ import tseslint from 'typescript-eslint';
 
 export default [
   {
-    ignores: ['dist/**', 'node_modules/**', 'web/**', 'website-snippet/**', 'coverage/**', '*.config.*'],
+    ignores: ['dist/**', 'node_modules/**', 'web/**', 'website-snippet/**', 'coverage/**', 'src-tauri/target/**', '*.config.*'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

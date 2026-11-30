@@ -45,9 +45,6 @@ jobs:
           - os: windows-latest
             asset: relycode-desktop-win-x64.exe
             source: src-tauri/target/release/relycode-desktop.exe
-          - os: macos-latest
-            asset: relycode-desktop-macos-arm64
-            source: src-tauri/target/release/relycode-desktop
           - os: ubuntu-latest
             asset: relycode-desktop-linux-x64
             source: src-tauri/target/release/relycode-desktop

@@ -11,7 +11,7 @@
     legacyChat: 'relycode.chat.v1'
   };
 
-  var RELEASE = 'https://github.com/RELYBAL-HUB/RelyCode/releases/download/v1.0.6/';
+  var RELEASE = 'https://github.com/RELYBAL-HUB/RelyCode/releases/download/v1.0.7/';
 
   var PROVIDERS = {
     anthropic: {

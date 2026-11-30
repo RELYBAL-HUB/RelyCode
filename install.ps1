@@ -30,14 +30,16 @@ try {
 }
 
 # Make `relycode` available in new terminals.
-$userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
-if (-not $userPath) { $userPath = '' }
-$entries = $userPath -split ';' | Where-Object { $_.Trim() }
-if ($entries -notcontains $installDir) {
-  $newPath = (@($installDir) + $entries) -join ';'
-  [Environment]::SetEnvironmentVariable('Path', $newPath, 'User')
+if (-not $env:RELYCODE_NO_PATH) {
+  $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+  if (-not $userPath) { $userPath = '' }
+  $entries = $userPath -split ';' | Where-Object { $_.Trim() }
+  if ($entries -notcontains $installDir) {
+    $newPath = (@($installDir) + $entries) -join ';'
+    [Environment]::SetEnvironmentVariable('Path', $newPath, 'User')
+  }
+  $env:Path = "$installDir;$env:Path"
 }
-$env:Path = "$installDir;$env:Path"
 
 Write-Host ''
 Write-Host 'RelyCode installed.' -ForegroundColor Green

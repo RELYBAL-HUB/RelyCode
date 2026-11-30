@@ -4,12 +4,11 @@
   "description": "Open-source, model-agnostic AI coding agent with a Claude Code style TUI. No sign-in, zero telemetry, powered by RELYBAL.",
   "type": "module",
   "license": "MIT",
-  "bin": {
-    "relycode": "./dist/index.js"
-  },
+  "bin": "./dist/index.js",
   "main": "./dist/index.js",
   "files": [
     "dist",
+    "!dist/bin/**",
     "README.md",
     "LICENSE",
     "CONTRIBUTING.md",

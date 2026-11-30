@@ -55,3 +55,7 @@ For local Ollama, start it with `OLLAMA_ORIGINS=*` while developing.
 See [`docs/cloudflare-pages.md`](../docs/cloudflare-pages.md) for direct upload,
 Git-connected builds (build command `echo no-build`, output directory `web`),
 the `code.relybal.com` CNAME, and troubleshooting.
+
+After every update, re-upload all files in this folder and purge the Cloudflare
+cache. `_headers` sets `no-cache`, and the HTML uses a version query on the CSS
+and JS files, so a hard refresh should load the new files immediately.

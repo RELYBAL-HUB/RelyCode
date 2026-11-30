@@ -9,7 +9,7 @@ export interface SessionHeaderProps {
 export function SessionHeader({ title, branch }: SessionHeaderProps) {
   return (
     <Box height={1} flexShrink={0}>
-      <Text inverse> OC </Text>
+      <Text inverse> RC </Text>
       <Text dimColor> | </Text>
       <Text bold>{title}</Text>
       {branch ? (

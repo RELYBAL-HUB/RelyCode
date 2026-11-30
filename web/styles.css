@@ -206,7 +206,6 @@ button:disabled { cursor: default; opacity: 0.5; }
 }
 
 .greeting { text-align: center; margin-bottom: 32px; }
-.greeting .mark { width: 28px; height: 28px; color: var(--accent); display: inline-block; vertical-align: -3px; margin-right: 12px; }
 .greeting h1 {
   display: inline; margin: 0;
   font-family: var(--serif); font-size: 36px; font-weight: 400;

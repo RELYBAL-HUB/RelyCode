@@ -1,23 +1,19 @@
 # Cloudflare Pages headers for https://code.relybal.com
-# Shipped with the static site; no server is involved.
+# No server is involved. These files ship with the static site.
 
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: no-referrer
   Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()
-  # BYOK app: the browser talks directly to the user's chosen LLM provider.
-  # https: covers all provider APIs and any HTTPS proxy the user configures;
-  # localhost/127.0.0.1 are allowed for local Ollama. Tighten connect-src here
-  # if you only want to allow a fixed set of endpoints.
+  # The browser talks directly to the user's chosen LLM provider.
+  # https: covers provider APIs and HTTPS proxies; localhost is for local Ollama.
   Content-Security-Policy: default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; object-src 'none'
 
-# Revalidate the app shell so updates go live quickly.
-/index.html
+# Filenames are not hashed, so do not let the edge serve an old stylesheet or
+# script after a redeploy. The HTML references versioned query strings as well.
+/*
   Cache-Control: no-cache
 
-# Cache static assets briefly; filenames change when the app changes.
-/styles.css
-  Cache-Control: public, max-age=3600
-/app.js
-  Cache-Control: public, max-age=3600
+/index.html
+  Cache-Control: no-cache

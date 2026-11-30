@@ -423,7 +423,7 @@ git push origin v1.0.0
 Add `NPM_TOKEN` in **Settings → Secrets and variables → Actions** for npm
 publishing. Binaries and GitHub Releases work without it.
 
-Current state: the `v1.0.1` GitHub Release with four binaries is live. The npm
+Current state: the `v1.0.2` GitHub Release with four binaries is live. The npm
 publish step was skipped because the configured token cannot write to the
 `relycode` package on the registry. To enable `npx relycode`, provide a valid
 npm token with publish rights for that package name (or a scoped package you

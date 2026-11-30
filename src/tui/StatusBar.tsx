@@ -1,28 +1,22 @@
 import React from 'react';
 import { Text } from 'ink';
-import { PROVIDERS } from '../config/models.js';
-import type { PermissionMode, RelyCodeConfig } from '../config/store.js';
-import { formatCost, formatTokens, type TokenUsage } from '../ai/cost.js';
+import { findModel } from '../config/models.js';
+import type { RelyCodeConfig } from '../config/store.js';
+import { formatTokens } from '../ai/cost.js';
 
 export interface StatusBarProps {
-  mode: PermissionMode;
   config: RelyCodeConfig;
-  usage: TokenUsage;
-  cost: number;
+  tokens: number;
+  shellCount: number;
+  cwd: string;
 }
 
-const MODE_STATUS: Record<PermissionMode, string> = {
-  plan: 'Plan',
-  ask: 'Ask Edits',
-  auto: 'Auto-Accept Edits',
-};
-
-export function StatusBar({ mode, config, usage, cost }: StatusBarProps) {
-  const tokens = usage.inputTokens + usage.outputTokens;
-  const model = `${PROVIDERS[config.provider]?.label ?? config.provider}/${config.model}`;
+export function StatusBar({ config, tokens, shellCount, cwd }: StatusBarProps) {
+  const model = findModel(config.provider, config.model);
+  const percent = Math.min(100, Math.round((tokens / (model?.contextWindow ?? 200_000)) * 100));
   return (
     <Text dimColor>
-      [Mode: {MODE_STATUS[mode]}] | Model: {model} | Tokens: {formatTokens(tokens)} | {formatCost(cost)} | RELYBAL Zero-Telemetry
+      esc interrupt  ·  ↓ {shellCount} shell  ·  {formatTokens(tokens)} ({percent}%)  ·  ctrl+p commands  ·  Zero-Telemetry  ·  {cwd}
     </Text>
   );
 }

@@ -67,14 +67,19 @@ tools, no account. Then open a new terminal, go to any folder, and run `relycode
 Windows (PowerShell):
 
 ```powershell
-irm https://raw.githubusercontent.com/RELYBAL-HUB/RelyCode/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/RELYBAL-HUB/RelyCode/main/install.ps1 | iex; relycode
 ```
 
 macOS or Linux:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/RELYBAL-HUB/RelyCode/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/RELYBAL-HUB/RelyCode/main/install.sh | sh && relycode
 ```
+
+If `relycode` is still not recognised, close and reopen the terminal. The
+installer adds a user PATH entry, and Windows only reads that at terminal
+startup. You can also run the binary directly from `%LOCALAPPDATA%\RelyCode`
+on Windows or `~/.local/bin` on macOS/Linux.
 
 The installer detects your system and picks Windows x64, macOS Apple Silicon,
 macOS Intel or Linux x64 automatically. It installs to `%LOCALAPPDATA%\RelyCode`
@@ -418,7 +423,7 @@ git push origin v1.0.0
 Add `NPM_TOKEN` in **Settings → Secrets and variables → Actions** for npm
 publishing. Binaries and GitHub Releases work without it.
 
-Current state: the `v1.0.0` GitHub Release with four binaries is live. The npm
+Current state: the `v1.0.1` GitHub Release with four binaries is live. The npm
 publish step was skipped because the configured token cannot write to the
 `relycode` package on the registry. To enable `npx relycode`, provide a valid
 npm token with publish rights for that package name (or a scoped package you

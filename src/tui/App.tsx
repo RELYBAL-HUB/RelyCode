@@ -12,9 +12,11 @@ import { listRepoFiles } from '../tools/glob.js';
 import { buildToolSet, executeToolCall } from '../tools/registry.js';
 import type { ApprovalDecision, ApprovalRequest } from '../tools/types.js';
 import { ApprovalPrompt } from './ApprovalPrompt.js';
+import { ContextPanel } from './ContextPanel.js';
 import { MessageStream, type TranscriptItem } from './MessageStream.js';
 import { Onboarding } from './Onboarding.js';
 import { PromptInput, type Suggestion } from './PromptInput.js';
+import { SessionHeader } from './SessionHeader.js';
 import { StatusBar } from './StatusBar.js';
 import { TrustPrompt } from './TrustPrompt.js';
 import { WelcomeBanner } from './WelcomeBanner.js';
@@ -81,6 +83,7 @@ export function App(props: AppProps) {
   const [branch, setBranch] = useState<string | undefined>();
   const [history, setHistory] = useState<string[]>([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
+  const [shellCount, setShellCount] = useState(0);
 
   const messagesRef = useRef<ChatMessage[]>([]);
   const abortRef = useRef<AbortController | null>(null);
@@ -391,6 +394,7 @@ export function App(props: AppProps) {
             },
             onToolCall: (name, args, id) => {
               toolCount += 1;
+              if (name === 'Bash') setShellCount((count) => count + 1);
               const toolId = nextId('tool');
               toolItemsRef.current.set(id, toolId);
               const preview = name === 'Bash' ? String(args.command ?? '') : String(args.path ?? '');
@@ -613,11 +617,30 @@ export function App(props: AppProps) {
     );
   }
 
+  const firstUser = transcript.find((item) => item.kind === 'user') as { text: string } | undefined;
+  const sessionTitle = firstUser
+    ? firstUser.text.length > 40
+      ? `${firstUser.text.slice(0, 40)}…`
+      : firstUser.text
+    : 'RelyCode';
+  const contextTokens =
+    usage.inputTokens + usage.outputTokens ||
+    Math.ceil(JSON.stringify(transcript).length / 4);
+  const modelBadge = `Build · ${config.model} · ${config.provider} · high`;
+
   return (
     <Box flexDirection="column" height="100%">
-      <WelcomeBanner cwd={cwd} config={config} branch={branch} compact={loaded && transcript.length > 0} />
-      <Box flexDirection="column" flexGrow={1}>
-        <MessageStream items={transcript} thinking={busy} elapsedSeconds={elapsed} />
+      <SessionHeader title={sessionTitle} branch={branch} />
+      <Box flexDirection="row" flexGrow={1} minHeight={0}>
+        <Box flexDirection="column" flexGrow={1} minHeight={0}>
+          {transcript.length === 0 ? (
+            <WelcomeBanner cwd={cwd} config={config} branch={branch} compact />
+          ) : null}
+          <Box flexDirection="column" flexGrow={1} minHeight={0}>
+            <MessageStream items={transcript} thinking={busy} elapsedSeconds={elapsed} />
+          </Box>
+        </Box>
+        <ContextPanel config={config} tokens={contextTokens} title={sessionTitle} />
       </Box>
       {approval ? (
         <ApprovalPrompt
@@ -633,8 +656,9 @@ export function App(props: AppProps) {
         busy={busy}
         suggestions={suggestions}
         suggestionIndex={suggestionIndex}
+        modelBadge={modelBadge}
       />
-      <StatusBar mode={mode} config={config} usage={usage} cost={estimateCost(config.provider, config.model, usage)} />
+      <StatusBar config={config} tokens={contextTokens} shellCount={shellCount} cwd={cwd} />
     </Box>
   );
 }

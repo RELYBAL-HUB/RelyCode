@@ -27,7 +27,7 @@ export interface MessageStreamProps {
 
 const SPINNER = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
 
-function renderMarkdownText(text: string, id: string) {
+function renderMarkdownText(text: string, id: string, color?: string) {
   let inCode = false;
   return text.split('\n').map((line, index) => {
     if (line.startsWith('```')) {
@@ -54,7 +54,9 @@ function renderMarkdownText(text: string, id: string) {
       );
     }
     return (
-      <Text key={`${id}-${index}`}>{line || ' '}</Text>
+      <Text key={`${id}-${index}`} color={color}>
+        {line || ' '}
+      </Text>
     );
   });
 }
@@ -82,16 +84,20 @@ export function MessageStream({ items, thinking = false, elapsedSeconds = 0 }: M
             </Box>
           );
         }
-        const prefix =
-          item.kind === 'user' ? '> ' : item.kind === 'error' ? '✗ ' : item.kind === 'info' ? '  ' : '';
-        const color =
-          item.kind === 'user'
-            ? 'cyan'
-            : item.kind === 'error'
-              ? 'red'
-              : item.kind === 'info'
-                ? 'gray'
-                : undefined;
+        if (item.kind === 'user') {
+          return (
+            <Box key={item.id} flexDirection="row" marginBottom={1}>
+              <Box width={1} flexShrink={0}>
+                <Text color="blue">▌</Text>
+              </Box>
+              <Box flexDirection="column" flexGrow={1} paddingLeft={1}>
+                {renderMarkdownText(item.text, item.id, 'yellow')}
+              </Box>
+            </Box>
+          );
+        }
+        const prefix = item.kind === 'error' ? '✗ ' : item.kind === 'info' ? '  ' : '';
+        const color = item.kind === 'error' ? 'red' : item.kind === 'info' ? 'gray' : undefined;
         return (
           <Box key={item.id} flexDirection="column" marginBottom={1}>
             {prefix ? <Text color={color}>{prefix}</Text> : null}

@@ -14,6 +14,7 @@ export interface PromptInputProps {
   suggestions?: Suggestion[];
   suggestionIndex?: number;
   correction?: boolean;
+  modelBadge?: string;
 }
 
 export const MODE_LABEL: Record<PermissionMode, string> = {
@@ -29,6 +30,7 @@ export function PromptInput({
   suggestions = [],
   suggestionIndex = 0,
   correction = false,
+  modelBadge,
 }: PromptInputProps) {
   const lines = value.split('\n');
   return (
@@ -52,6 +54,7 @@ export function PromptInput({
           ) : (
             <Text dimColor>{busy ? 'Working… (Esc to interrupt)' : 'Type a message or / for commands'}</Text>
           )}
+          {modelBadge ? <Text dimColor>[{modelBadge}]</Text> : null}
         </Box>
       </Box>
       <Text>

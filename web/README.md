@@ -44,8 +44,8 @@ For local Ollama, start it with `OLLAMA_ORIGINS=*` while developing.
 - Click the model name in the input box to switch provider or model. Keys are
   managed in Settings from the user menu at the bottom of the sidebar.
 - "Install on any computer" shows the one-line installers first:
-  `irm https://raw.githubusercontent.com/RELYBAL-HUB/RelyCode/main/install.ps1 | iex`
-  on Windows and `curl -fsSL https://raw.githubusercontent.com/RELYBAL-HUB/RelyCode/main/install.sh | sh`
+  `irm https://raw.githubusercontent.com/RELYBAL-HUB/RelyCode/main/install.ps1 | iex; relycode`
+  on Windows and `curl -fsSL https://raw.githubusercontent.com/RELYBAL-HUB/RelyCode/main/install.sh | sh && relycode`
   on macOS/Linux. Direct download commands are listed below them.
 - New chat, search, chat history, file attachment, code copy buttons and transcript
   export all work in the browser. There is no sign-in step.

@@ -11,7 +11,7 @@
     legacyChat: 'relycode.chat.v1'
   };
 
-  var RELEASE = 'https://github.com/RELYBAL-HUB/RelyCode/releases/download/v1.0.0/';
+  var RELEASE = 'https://github.com/RELYBAL-HUB/RelyCode/releases/download/v1.0.1/';
 
   var PROVIDERS = {
     anthropic: {
@@ -798,8 +798,8 @@
   function openSettings() { syncSettingsForm(); openDialog('settingsDialog'); }
   function openInstall() {
     var raw = 'https://raw.githubusercontent.com/RELYBAL-HUB/RelyCode/main/';
-    $('cmdOneWindows').textContent = 'irm ' + raw + 'install.ps1 | iex';
-    $('cmdOneUnix').textContent = 'curl -fsSL ' + raw + 'install.sh | sh';
+    $('cmdOneWindows').textContent = 'irm ' + raw + 'install.ps1 | iex; relycode';
+    $('cmdOneUnix').textContent = 'curl -fsSL ' + raw + 'install.sh | sh && relycode';
     $('cmdWindows').textContent = 'iwr "' + RELEASE + 'relycode-win-x64.exe" -OutFile "$env:USERPROFILE\\relycode.exe"; & "$env:USERPROFILE\\relycode.exe"';
     $('cmdMacArm').textContent = 'curl -L ' + RELEASE + 'relycode-macos-arm64 -o /usr/local/bin/relycode && chmod +x /usr/local/bin/relycode && relycode';
     $('cmdMacIntel').textContent = 'curl -L ' + RELEASE + 'relycode-macos-x64 -o /usr/local/bin/relycode && chmod +x /usr/local/bin/relycode && relycode';

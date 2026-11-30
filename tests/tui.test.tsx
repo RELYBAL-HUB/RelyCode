@@ -47,7 +47,7 @@ describe('RelyCode TUI', () => {
     const frame = view.lastFrame() ?? '';
     expect(frame).toContain('Welcome to RelyCode');
     expect(frame).toContain('Powered by RELYBAL');
-    expect(frame).toContain('Mode: Ask Edits');
+    expect(frame).toContain('ask edits');
     expect(frame).toContain('Zero-Telemetry');
     view.unmount();
   });

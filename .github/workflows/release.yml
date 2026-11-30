@@ -34,6 +34,7 @@ jobs:
   desktop-binaries:
     name: Build desktop app (${{ matrix.asset }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -43,9 +44,6 @@ jobs:
             source: src-tauri/target/release/relycode-desktop.exe
           - os: macos-latest
             asset: relycode-desktop-macos-arm64
-            source: src-tauri/target/release/relycode-desktop
-          - os: macos-13
-            asset: relycode-desktop-macos-x64
             source: src-tauri/target/release/relycode-desktop
           - os: ubuntu-latest
             asset: relycode-desktop-linux-x64

@@ -67,8 +67,9 @@ Download the native app for your system from the
 | --- | --- |
 | Windows 11 | `relycode-desktop-win-x64.exe` |
 | macOS Apple Silicon | `relycode-desktop-macos-arm64` |
-| macOS Intel | `relycode-desktop-macos-x64` |
 | Linux x64 | `relycode-desktop-linux-x64` |
+
+An Intel macOS build can be added once a dedicated Intel runner is available.
 
 On macOS/Linux, make it executable and open it:
 
@@ -452,7 +453,7 @@ git push origin v1.0.0
 Add `NPM_TOKEN` in **Settings → Secrets and variables → Actions** for npm
 publishing. Binaries and GitHub Releases work without it.
 
-Current state: the `v1.0.3` GitHub Release with CLI and desktop binaries is live. The npm
+Current state: the `v1.0.4` GitHub Release with CLI and desktop binaries is live. The npm
 publish step was skipped because the configured token cannot write to the
 `relycode` package on the registry. To enable `npx relycode`, provide a valid
 npm token with publish rights for that package name (or a scoped package you
